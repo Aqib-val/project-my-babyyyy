@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day Saarah ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#5a0032;
+}
+
+.section{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+  animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1{font-size:2.5rem;margin-bottom:20px;}
+
+.btn{
+  padding:14px 28px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff2e7a;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:1rem;
+  margin:10px;
+}
+
+.btn:hover{transform:scale(1.1);}
+
+.glow{
+  animation:glowPulse 2s infinite;
+}
+
+@keyframes glowPulse{
+  0%{text-shadow:0 0 5px #fff;}
+  50%{text-shadow:0 0 25px #ff2e7a;}
+  100%{text-shadow:0 0 5px #fff;}
+}
+
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.popup-box{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  max-width:400px;
+}
+
+#noBtn{position:relative;}
+
+.story-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  margin-top:30px;
+  max-width:600px;
+}
+
+.story-item{
+  background:white;
+  color:#ff2e7a;
+  padding:20px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+}
+
+.story-item:hover{transform:scale(1.05);}
+
+.story-content{
+  max-width:800px;
+  line-height:1.9;
+  margin-top:20px;
+  font-size:1.1rem;
+}
+
+.heart-float{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:0.9;}
+  to{transform:translateY(-110vh) scale(1.6);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="jashn.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME -->
+<div id="home" class="section" style="display:flex;">
+  <h1>Happy Valentine’s Day, Saarah Boo ❤️</h1>
+  <p>Before anything… I have something important to ask you.</p>
+  <button class="btn" onclick="showPopup()">Click Me 💘</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup" style="display:none;">
+  <div class="popup-box">
+    <h2>Will you be my Valentine? ❤️</h2>
+    <button class="btn" onclick="accepted()">Yes 💖</button>
+    <button class="btn" id="noBtn" onmouseover="moveNo()">No 😭</button>
+  </div>
+</div>
+
+<!-- AFTER YES -->
+<div id="afterYes" class="section">
+  <h1 id="yesText">She said YES 😭❤️</h1>
+  <p>You just made me the happiest person alive.</p>
+  <button class="btn" onclick="goToCategories()">Enter Our Love Story 📖</button>
+</div>
+
+<!-- CATEGORY PAGE -->
+<div id="categoryPage" class="section">
+  <h1>Our Love Chapters 💫</h1>
+  <div class="story-list">
+    <div class="story-item" onclick="openStory(1)">6th June 💌</div>
+    <div class="story-item" onclick="openStory(2)">16th December 🥺</div>
+    <div class="story-item" onclick="openStory(3)">17th & 18th Feb 😭❤️</div>
+    <div class="story-item" onclick="openStory(4)">Why I Choose You Everyday 🔥</div>
+  </div>
+  <button class="btn" onclick="goBackToYes()">⬅ Back</button>
+</div>
+
+<!-- STORY PAGE -->
+<div id="storyPage" class="section">
+  <h1 id="storyTitle"></h1>
+  <div id="storyText" class="story-content"></div>
+  <button class="btn" onclick="backToCategories()">⬅ Back to Chapters</button>
+</div>
+
+<script>
+
+const home=document.getElementById("home");
+const popup=document.getElementById("popup");
+const afterYes=document.getElementById("afterYes");
+const categoryPage=document.getElementById("categoryPage");
+const storyPage=document.getElementById("storyPage");
+const noBtn=document.getElementById("noBtn");
+const music=document.getElementById("bgMusic");
+const yesText=document.getElementById("yesText");
+
+function hideAll(){
+  home.style.display="none";
+  popup.style.display="none";
+  afterYes.style.display="none";
+  categoryPage.style.display="none";
+  storyPage.style.display="none";
+}
+
+function showPopup(){
+  popup.style.display="flex";
+}
+
+function accepted(){
+  popup.style.display="none";
+  home.style.display="none";
+  afterYes.style.display="flex";
+
+  yesText.classList.add("glow");
+
+  music.volume=0;
+  music.currentTime=20;
+  music.play().catch(()=>{});
+
+  let fade=setInterval(()=>{
+    if(music.volume<0.8){
+      music.volume+=0.05;
+    } else{
+      clearInterval(fade);
+    }
+  },200);
+
+  startHearts();
+}
+
+function goToCategories(){
+  hideAll();
+  categoryPage.style.display="flex";
+  music.volume=0.4;
+}
+
+function goBackToYes(){
+  hideAll();
+  afterYes.style.display="flex";
+  music.volume=0.8;
+}
+
+function backToCategories(){
+  hideAll();
+  categoryPage.style.display="flex";
+  music.volume=0.4;
+}
+
+function moveNo(){
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function openStory(id){
+  const title=document.getElementById("storyTitle");
+  const text=document.getElementById("storyText");
+
+  const stories={
+    1:{ title:"6th June 💌", text:"June 6th, 2022. Chaitanya College.I had no idea that day was about to change everything …like wdym I met my wife tht day ?I saw you for the first time… 🥹❤️❤️❤️and I swear, something inside me just paused🥺. It wasn’t like in the movies with dramatic music or slow motion but it felt different. Real. Unexpected😵‍💫😵‍💫😵‍💫Your face was so soft. Those cute eyes that I couldn’t stop looking at. There was something about the way you carried yourself calm, effortless, naturally beautiful.😭😭🙏And lmao I was punished for talking about u 💀💀💀💀And I’m not even exaggerating when I say this… I fell. Immediately. Lmaooo.😭🙏I didn’t even know your name properly yet…I knew it was Saarah lmao but uk what I mean  but I knew one thing for sure I wanted to see you again..everyday🥺🥺I wanted to know you. I wanted to be someone in your world🥹(not friendzone tho)That one small moment in Chaitanya College turned into the beginning of everything we are today❤️❤️❤️❤️And honestly? I’m so grateful I looked up that day ur white and pink Kurtis🥺❤️❤️" },
+    2:{ title:"16th December 🥺", text:"December 16th, 2023 Annual Day at Chaitanya 🥺🥺You were part of the fashion show, and when you walked onto that stage😵‍💫, I swear everything else just faded😵‍💫😵‍💫You looked so confident, so effortlessly beautifuI❤️❤️❤️❤️ was just standing there acting normal while internally I was completely gone..😭Atharv and Jasmitha were busy in their own little love story🫠,  so somehow we ended up spending more time together walking around, talking, laughing like nothing else mattered 🥹And in the middle of all that fun, it hit me. This wasn’t just a crush anymore. I was already in love with you. Fully. Quietly. Deeply.❤️And then something happened that made it even more special. My grandma saw you that day and said, “She’s beautiful.” I don’t know why, but hearing that meant so much to me. It felt like the universe was lowkey giving approval or something.🥹🥹🙏You probably had zero clue what was going on in my heart that day. Or maybe you did… I still don’t know. But December 6th wasn’t just Annual Day for me it was the day I knew my heart had already chosen you❤️❤️" },
+    3:{ title:"17th & 18th Feb 😭❤️", text:"February 17th, 2023  we spent the entire day together🥹. From morning till evening. Just us❤️Talking nonstop, laughing at the dumbest things, genuinely enjoying life like nothing else existed❤️We were literally dodging teachers because apparently boys and girls talking is their biggest nightmare💀💀. PT sir even called you my wife that day and I swear I tried so hard to act normal but inside I was screaming lmaooo🥹🙏🙏And the best part? You played with my hair for hours. HOURS. (Back when my hair was actually good… now it’s tragic T_T.) That day felt so easy. So natural. So perfect❤️❤️But as amazing as February 17th was… February 18th hit differently.It started normal😵‍💫. I bought you chips and chocolate from the canteen, we shared the biryani you brought, just another cute day. Then your friends started talking about us😔. And honestly? I lowkey liked it😏. I wanted them to know. I wanted it to be obvious that I was yours. But you didn’t like it the same way🥺. You asked me if I really had feelings for you. And I said yes. Obviously. I didn’t even hesitate.I don’t think you expected that answer.When you said we wouldn’t be a thing… I don’t think I’ve ever cried that much in my life. It genuinely shattered me. One day I was on top of the world, the next day it felt like it crashed down completely.But somehow… everything worked out. Maybe it was meant to be. Maybe we just had to go through that to get here❤️❤️Still mad at you for making me cry though. 😒❤️" },
+    4:{ title:"Why I Choose You Everyday 🔥", text:"I choose you every single day not because it’s easy, not because we don’t fight, not because everything is perfect… but because even on the hard days, even on the confusing days, even on the days when we annoy each other 😭 you are still the one my heart feels safest with ❤️I choose you because loving you feels intentional, not accidental. I choose you because you understand parts of me that I don’t even explain out loud 🫶 Because your presence calms me, your voice makes things lighter, and your smile still does something to me that I genuinely can’t explain 🥺I choose you because when I imagine my future, it doesn’t feel complete without you in it 💍✨ It’s not just about the happy moments, it’s about choosing to stay, to communicate, to grow, to forgive, and to build something real together 🤍I don’t love you only for who you are on your best days. I love you in your overthinking moments, your stubborn moods, your silent phases, your chaotic energy 😌❤️ all of it. Every version of you.And that’s why I’ll keep choosing you. Not just today. Not just when it’s convenient. But every single day, for as long as I’m breathing 🫀 Because you’re not just someone I love… you’re the person I want beside me for the rest of my life ❤️‍🔥✨" }
+  };
+
+  title.innerText=stories[id].title;
+  text.innerText=stories[id].text;
+
+  hideAll();
+  storyPage.style.display="flex";
+}
+
+/* Floating Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart-float");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  heart.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+}
+
+function startHearts(){
+  setInterval(createHeart,500);
+}
+
+</script>
+
+</body>
+</html>
